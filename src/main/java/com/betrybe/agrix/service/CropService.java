@@ -6,12 +6,11 @@ import com.betrybe.agrix.entity.Fertilizer;
 import com.betrybe.agrix.exception.CropNotFoundException;
 import com.betrybe.agrix.exception.FertilizerNotFoundException;
 import com.betrybe.agrix.repository.CropRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 /**
  * Service class for managing Crop operations.
@@ -52,7 +51,7 @@ public class CropService {
    * Searches crops by date range.
    *
    * @param start the start date
-   * @param end   the end date
+   * @param end the end date
    * @return List of CropDto matching the date range
    */
   public List<CropDto> findByDate(String start, String end) {
@@ -69,9 +68,9 @@ public class CropService {
   /**
    * Associates a fertilizer with a crop.
    *
-   * @param cropId       the crop ID
+   * @param cropId the crop ID
    * @param fertilizerId the fertilizer ID
-   * @throws CropNotFoundException       if the crop is not found
+   * @throws CropNotFoundException if the crop is not found
    * @throws FertilizerNotFoundException if the fertilizer is not found
    */
   public void addFertilizerToCrop(Integer cropId, Integer fertilizerId)

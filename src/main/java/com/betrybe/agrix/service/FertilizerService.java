@@ -5,10 +5,9 @@ import com.betrybe.agrix.dto.FertilizerDto;
 import com.betrybe.agrix.entity.Fertilizer;
 import com.betrybe.agrix.exception.FertilizerNotFoundException;
 import com.betrybe.agrix.repository.FertilizerRepository;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 /**
  * Service class for handling operations related to Fertilizers.
@@ -56,4 +55,3 @@ public class FertilizerService {
         .orElseThrow(FertilizerNotFoundException::new);
   }
 }
-
