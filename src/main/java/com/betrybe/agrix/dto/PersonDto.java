@@ -1,20 +1,27 @@
 package com.betrybe.agrix.dto;
 
-import com.betrybe.agrix.ebytr.staff.entity.Person;
-import com.betrybe.agrix.ebytr.staff.security.Role;
+import com.betrybe.agrix.entity.Person;
 
 /**
- * Data Transfer Object representing a Person.
+ * The Person dto.
  */
-public record PersonDto(Long id, String username, Role role) {
+public record PersonDto(
+    Long id,
+    String username,
+    String role
+) {
 
   /**
-   * Creates a PersonDto from a Person entity.
+   * From person dto.
    *
-   * @param person the Person entity
-   * @return a new PersonDto
+   * @param person the person
+   * @return the person dto
    */
   public static PersonDto fromEntity(Person person) {
-    return new PersonDto(person.getId(), person.getUsername(), person.getRole());
+    return new PersonDto(
+        person.getId(),
+        person.getUsername(),
+        person.getRole()
+    );
   }
 }
