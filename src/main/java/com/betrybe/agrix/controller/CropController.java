@@ -69,7 +69,7 @@ public class CropController {
    * Associates a fertilizer with a crop.
    *
    * @param cropId       the ID of the crop
-   * @param fertilizerId the ID of the fertilizer
+   * @param fertilizerId the ID of fertilizer
    * @return a ResponseEntity indicating the result of the operation
    * @throws CropNotFoundException if the crop is not found
    * @throws FertilizerNotFoundException if the fertilizer is not found
