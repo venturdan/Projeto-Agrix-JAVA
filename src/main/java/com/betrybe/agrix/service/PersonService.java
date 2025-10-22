@@ -59,6 +59,9 @@ public class PersonService implements UserDetailsService {
   public Person create(Person person) {
     String encodedPassword = new BCryptPasswordEncoder().encode(person.getPassword());
     person.setPassword(encodedPassword);
+    if (person.getRole() != null) {
+      person.setRole(person.getRole().trim().toUpperCase());
+    }
     return personRepository.save(person);
   }
 

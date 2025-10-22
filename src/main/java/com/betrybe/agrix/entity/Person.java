@@ -86,7 +86,22 @@ public class Person implements UserDetails {
 
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
-    return List.of(new SimpleGrantedAuthority(role));
+    if (role == null || role.isBlank()) {
+      return List.of();
+    }
+
+    String normalizedRole = role.trim().toUpperCase();
+    String authority;
+
+    try {
+      authority = Role.valueOf(normalizedRole).getName();
+    } catch (IllegalArgumentException e) {
+      authority = normalizedRole.startsWith("ROLE_")
+          ? normalizedRole
+          : "ROLE_" + normalizedRole;
+    }
+
+    return List.of(new SimpleGrantedAuthority(authority));
   }
 
   /**
